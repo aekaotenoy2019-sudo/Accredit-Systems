@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: การพลิกโฉมระบบรับรอง สพฉ. ดิจิทัล</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #F1F1F1;
+            color: #333333;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 280px;
+            max-height: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 350px;
+            }
+        }
+
+        .flow-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            flex: 1;
+            min-height: 150px;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00A9E0;
+            padding: 1rem;
+            transform: rotate(90deg);
+        }
+
+        @media (min-width: 768px) {
+            .flow-arrow {
+                transform: rotate(0deg);
+            }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+            border-left: 4px solid #005A8D;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -14px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 4px solid #005A8D;
+            background-color: #F1F1F1;
+        }
+        
+        .timeline-item:last-child {
+            border-left: 4px solid transparent;
+        }
+
+        .icon-text {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        
+        .kpi-stat {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'niems-dark-blue': '#00426A',
+                        'niems-mid-blue': '#005A8D',
+                        'niems-light-blue': '#00A9E0',
+                        'niems-teal': '#00B3AD',
+                        'niems-bg': '#F1F1F1',
+                        'niems-text': '#333333',
+                    }
+                },
+                fontFamily: {
+                    'sans': ['Sarabun', 'sans-serif'],
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-niems-bg text-niems-text">
+
+    <header class="bg-white shadow-md sticky top-0 z-50 w-full">
+        <nav class="container mx-auto px-4 py-3 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 md:gap-x-6">
+            <a href="#problem" class="text-sm md:text-base font-semibold text-niems-mid-blue hover:text-niems-light-blue transition-colors">ความท้าทาย</a>
+            <a href="#solution" class="text-sm md:text-base font-semibold text-niems-mid-blue hover:text-niems-light-blue transition-colors">แนวทางแก้ปัญหา</a>
+            <a href="#architecture" class="text-sm md:text-base font-semibold text-niems-mid-blue hover:text-niems-light-blue transition-colors">สถาปัตยกรรมข้อมูล</a>
+            <a href="#automation" class="text-sm md:text-base font-semibold text-niems-mid-blue hover:text-niems-light-blue transition-colors">ระบบอัตโนมัติ</a>
+            <a href="#roadmap" class="text-sm md:text-base font-semibold text-niems-mid-blue hover:text-niems-light-blue transition-colors">แผนการดำเนินงาน</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="intro" class="text-center mb-12 md:mb-16">
+            <h1 class="text-3xl md:text-5xl font-bold text-niems-dark-blue mb-4">การพลิกโฉมระบบรับรองทรัพยากร สพฉ. ดิจิทัล</h1>
+            <p class="text-lg md:text-xl text-niems-mid-blue max-w-3xl mx-auto">
+                วิเคราะห์ความท้าทายและนำเสนอสถาปัตยกรรมระบบใหม่ เพื่อสร้าง "Single Source of Truth" สำหรับทรัพยากรการแพทย์ฉุกเฉิน และเพิ่มประสิทธิภาพการช่วยชีวิตด้วยระบบอัตโนมัติ
+            </p>
+        </section>
+
+        <section id="problem" class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-4xl font-bold text-niems-dark-blue text-center mb-8">ความท้าทายของระบบ EMS ไทยในปัจจุบัน</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-niems-mid-blue mb-3 text-center">การเข้าถึงบริการ (ผู้ป่วยวิกฤต)</h3>
+                    <div class="chart-container mb-3">
+                        <canvas id="ctxProblemAccess"></canvas>
+                    </div>
+                    <p class="text-base text-niems-text text-center">
+                        อัตราการเข้าถึงบริการของผู้ป่วยวิกฤต (Red-coded) อยู่ในระดับต่ำมาก สะท้อนถึงช่องว่างในการให้บริการ
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-niems-mid-blue mb-3 text-center">อัตราการเสียชีวิตนอกโรงพยาบาล</h3>
+                    <div class="chart-container mb-3">
+                        <canvas id="ctxProblemDeaths"></canvas>
+                    </div>
+                    <p class="text-base text-niems-text text-center">
+                        ผู้ป่วยวิกฤตกว่า 73% เสียชีวิตก่อนที่หน่วยปฏิบัติการจะไปถึง ชี้ให้เห็นถึงความจำเป็นในการลดเวลาตอบสนอง
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-niems-mid-blue mb-3 text-center">ความครอบคลุมของบริการ EMS</h3>
+                    <div class="chart-container mb-3">
+                        <canvas id="ctxProblemCoverage"></canvas>
+                    </div>
+                    <p class="text-base text-niems-text text-center">
+                        ยังมีพื้นที่ขาดแคลนบริการ EMS ถึง 2,618 ตำบลย่อย ส่วนหนึ่งเกิดจากกระบวนการรับรองทรัพยากรที่ล่าช้า
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-4xl font-bold text-niems-dark-blue text-center mb-8">กรอบแนวคิด Digital Transformation 3 ขั้นตอน</h2>
+            <p class="text-lg text-niems-text max-w-3xl mx-auto text-center mb-10">
+                เป้าหมายคือการเปลี่ยนจากกระบวนการที่ใช้เอกสาร (Paper-based) ไปสู่ระบบที่ขับเคลื่อนด้วยข้อมูลอัตโนมัติ (Data-driven Automation)
+            </p>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <div class="flex flex-col md:flex-row items-stretch justify-between gap-4">
+                    
+                    <div class="flow-step bg-niems-bg border-l-4 border-niems-mid-blue">
+                        <div class="text-3xl font-bold text-niems-mid-blue mb-2">1</div>
+                        <h3 class="text-xl font-bold text-niems-dark-blue mb-2">Digitization</h3>
+                        <p class="text-base text-niems-text">การแปลงข้อมูลสู่รูปแบบดิจิทัล (เช่น คำขอ, แบบประเมิน SAR, ใบรับรอง) เพื่อการจัดเก็บที่เป็นระบบ</p>
+                    </div>
+                    
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-step bg-niems-bg border-l-4 border-niems-teal">
+                        <div class="text-3xl font-bold text-niems-teal mb-2">2</div>
+                        <h3 class="text-xl font-bold text-niems-dark-blue mb-2">Digitalization</h3>
+                        <p class="text-base text-niems-text">การนำข้อมูลดิจิทัลมาใช้ในกระบวนการ (เช่น ตรวจสอบคุณสมบัติบุคลากรจากฐานข้อมูลโดยตรง)</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-step bg-niems-bg border-l-4 border-niems-light-blue">
+                        <div class="text-3xl font-bold text-niems-light-blue mb-2">3</div>
+                        <h3 class="text-xl font-bold text-niems-dark-blue mb-2">Digital Transformation</h3>
+                        <p class="text-base text-niems-text">การพลิกโฉมด้วยระบบอัตโนมัติ (BPM/Rule Engine) เพื่อสร้างกระบวนการที่ไร้รอยต่อ (Seamless Process)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-4xl font-bold text-niems-dark-blue text-center mb-8">สถาปัตยกรรมข้อมูลหลัก: 5 เสาหลัก (MDM)</h2>
+            <p class="text-lg text-niems-text max-w-3xl mx-auto text-center mb-10">
+                สร้างแหล่งข้อมูลเดียวที่เชื่อถือได้ (Single Source of Truth) โดยการกำกับดูแลข้อมูลหลัก 5 ประเภท (Entities) ที่มีความสัมพันธ์กัน
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform transition-transform hover:scale-105">
+                    <div class="icon-text text-niems-mid-blue mb-3">🏢</div>
+                    <h3 class="text-xl font-bold text-niems-dark-blue">M01: องค์กร</h3>
+                    <p class="text-sm text-niems-text">(Organization)</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform transition-transform hover:scale-105 border-b-8 border-niems-dark-blue">
+                    <div class="icon-text text-niems-dark-blue mb-3">🚑</div>
+                    <h3 class="text-xl font-bold text-niems-dark-blue">M02: หน่วยปฏิบัติการ</h3>
+                    <p class="text-sm text-niems-text">(Unit) - **Core**</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform transition-transform hover:scale-105">
+                    <div class="icon-text text-niems-mid-blue mb-3">🧑‍⚕️</div>
+                    <h3 class="text-xl font-bold text-niems-dark-blue">M03: บุคคล</h3>
+                    <p class="text-sm text-niems-text">(Personnel)</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform transition-transform hover:scale-105">
+                    <div class="icon-text text-niems-mid-blue mb-3">🚗</div>
+                    <h3 class="text-xl font-bold text-niems-dark-blue">M04: ยานพาหนะ</h3>
+                    <p class="text-sm text-niems-text">(Vehicle)</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center transform transition-transform hover:scale-105">
+                    <div class="icon-text text-niems-mid-blue mb-3">📻</div>
+                    <h3 class="text-xl font-bold text-niems-dark-blue">M05: วิทยุคมนาคม</h3>
+                    <p class="text-sm text-niems-text">(Radio)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="automation" class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-4xl font-bold text-niems-dark-blue text-center mb-8">กลไกการทำงานอัตโนมัติ (Automation Engine)</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl md:text-2xl font-bold text-niems-mid-blue mb-4">หัวใจหลักของระบบ: BPM Engine</h3>
+                    <p class="text-base text-niems-text mb-6">
+                        Business Process Management (BPM) Engine จะทำหน้าที่ขับเคลื่อน Workflow อัตโนมัติในทุกขั้นตอน โดยมีองค์ประกอบสำคัญคือ:
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-niems-teal font-bold text-xl mr-3">►</span>
+                            <div>
+                                <h4 class="font-bold text-niems-dark-blue">Rule Engine</h4>
+                                <p class="text-niems-text">บังคับใช้กฎเกณฑ์และมาตรฐานตามกฎหมายโดยอัตโนมัติ (Compliance-by-Design)</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-niems-teal font-bold text-xl mr-3">►</span>
+                            <div>
+                                <h4 class="font-bold text-niems-dark-blue">SLA Management</h4>
+                                <p class="text-niems-text">จัดการและติดตามระยะเวลาการดำเนินงานตามกฎหมาย (เช่น 15 วัน, 60 วัน) พร้อมแจ้งเตือน</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-niems-teal font-bold text-xl mr-3">►</span>
+                            <div>
+                                <h4 class="font-bold text-niems-dark-blue">Role-Based Routing</h4>
+                                <p class="text-niems-text">จัดการเส้นทางการอนุมัติ ส่งเรื่องไปยังผู้รับผิดชอบหรือคณะอนุกรรมการโดยอัตโนมัติ</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl md:text-2xl font-bold text-niems-mid-blue mb-4">แนวคิด "Master Data Firewall"</h3>
+                    <p class="text-base text-niems-text mb-6">
+                        ระบบจะบังคับใช้ความสัมพันธ์ของข้อมูล (Mandatory Linkage) และสร้าง "Causal Chain of Compliance" หากทรัพยากรหลัก (เช่น ยานพาหนะ) หมดอายุ ทรัพยากรที่ผูกพัน (เช่น วิทยุ) จะถูกระงับอัตโนมัติ
+                    </p>
+                    <div class="border-4 border-niems-mid-blue rounded-lg p-4 bg-white shadow-inner">
+                        <h4 class="font-bold text-lg text-niems-mid-blue">M02: หน่วยปฏิบัติการ [สถานะ: Active]</h4>
+                        <div class="mt-2 ml-4 border-2 border-niems-teal rounded p-3">
+                            <p class="font-semibold text-niems-teal">M03: บุคลากร - [สถานะ: Certified]</p>
+                        </div>
+                        <div class="mt-2 ml-4 border-4 border-red-500 rounded p-3 bg-red-50">
+                            <p class="font-bold text-red-600 text-lg">M04: ยานพาหนะ - [สถานะ: EXPIRED]</p>
+                            <div class="mt-2 ml-4 border-2 border-red-500 border-dashed rounded p-3 bg-red-100">
+                                <p class="font-bold text-red-600">M05: วิทยุคมนาคม - [สถานะ: AUTO-SUSPENDED]</p>
+                                <p class="text-sm text-red-700">(เนื่องจาก M04 หมดอายุ)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="slas" class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-4xl font-bold text-niems-dark-blue text-center mb-8">การเปรียบเทียบระยะเวลา (SLA) และข้อกำหนดสำคัญ</h2>
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                 <p class="text-base text-niems-text text-center max-w-2xl mx-auto mb-6">
+                    ระบบ BPM จะติดตามระยะเวลาดำเนินการ (SLA) ตามกฎหมาย เพื่อเร่งรัดกระบวนการรับรอง และติดตามข้อกำหนดพิเศษ เช่น ระยะเวลาผ่อนผัน
+                 </p>
+                <div class="chart-container" style="max-width: 800px; height: 350px;">
+                    <canvas id="ctxSlaChart"></canvas>
+                </div>
+             </div>
+        </section>
+
+        <section id="roadmap" class="mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-4xl font-bold text-niems-dark-blue text-center mb-8">แผนการดำเนินงาน 3 ระยะ (Roadmap)</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-10">
+                <div class="relative max-w-2xl mx-auto">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot bg-niems-light-blue"></div>
+                        <h3 class="text-xl font-bold text-niems-dark-blue mb-1">Phase 1: Foundation (6-12 เดือน)</h3>
+                        <p class="text-niems-text">จัดตั้ง Master Data Hub (MDM) และนำร่องระบบรับรององค์กรฝึกอบรม (M01) และบุคลากร (M03)</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot bg-niems-teal"></div>
+                        <h3 class="text-xl font-bold text-niems-dark-blue mb-1">Phase 2: Core System (12-24 เดือน)</h3>
+                        <p class="text-niems-text">พัฒนาระบบหลัก (M02, M04) และเริ่มใช้ BPM/Rule Engine ในการบังคับใช้กฎเกณฑ์</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot bg-niems-mid-blue"></div>
+                        <h3 class="text-xl font-bold text-niems-dark-blue mb-1">Phase 3: Integration (24-36 เดือน)</h3>
+                        <p class="text-niems-text">พัฒนาระบบวิทยุ (M05) และบูรณาการ API Gateway เชื่อมต่อกับ NDEMS/iDEMS และ DGA/GDX</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <section id="goal" class="text-center bg-niems-dark-blue text-white rounded-lg shadow-xl p-8 md:p-12">
+            <h2 class="text-2xl md:text-4xl font-bold mb-6">เป้าหมายสูงสุด: การบูรณาการสู่ NDEMS/iDEMS</h2>
+            <p class="text-lg md:text-xl text-gray-200 max-w-3xl mx-auto mb-8">
+                การไหลเวียนของ Master Data ที่ถูกต้องและเป็นปัจจุบันจากระบบรับรองใหม่นี้ จะช่วยให้ศูนย์สั่งการ (NDEMS/iDEMS) สามารถตัดสินใจจัดส่งทรัพยากรได้อย่างแม่นยำและรวดเร็วที่สุด ซึ่งเป็นปัจจัยสำคัญในการยกระดับอัตราการรอดชีวิตของผู้ป่วยวิกฤต
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-lg font-semibold">
+                <span class="bg-niems-bg text-niems-dark-blue rounded-full px-6 py-3 shadow-md">MDM Hub (5 เสาหลัก)</span>
+                <span class="text-4xl text-niems-light-blue font-mono">→</span>
+                <span class="bg-niems-bg text-niems-dark-blue rounded-full px-6 py-3 shadow-md">API Gateway (GDX)</span>
+                <span class="text-4xl text-niems-light-blue font-mono">→</span>
+                <span class="bg-niems-light-blue text-niems-dark-blue rounded-full px-6 py-3 shadow-md font-bold">ระบบสั่งการ NDEMS/iDEMS</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 mt-10">
+        <p class="text-sm text-gray-500">Infographic นี้สร้างขึ้นโดยอ้างอิงจาก "รายงานผู้เชี่ยวชาญ: การออกแบบและพัฒนาระบบอนุมัติรับรองทรัพยากรหลักของ สพฉ."</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const chartColors = {
+                darkBlue: '#00426A',
+                midBlue: '#005A8D',
+                lightBlue: '#00A9E0',
+                teal: '#00B3AD',
+                bg: '#F1F1F1',
+                text: '#333333',
+                red: '#E53E3E',
+                gray: '#A0AEC0'
+            };
+
+            const mandatoryTooltipCallbacks = {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    }
+                    return label;
+                }
+            };
+
+            function createDonutChart(ctx, label, data, dataLabel, color) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [dataLabel, 'ส่วนที่เหลือ'],
+                        datasets: [{
+                            data: data,
+                            backgroundColor: [color, chartColors.gray],
+                            borderColor: [color, chartColors.gray],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                enabled: true,
+                                callbacks: mandatoryTooltipCallbacks
+                            },
+                            title: {
+                                display: true,
+                                text: label,
+                                position: 'bottom',
+                                padding: {
+                                    top: 10
+                                },
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                color: chartColors.text
+                            },
+                            annotation: {
+                                annotations: {
+                                    centerText: {
+                                        type: 'label',
+                                        x: '50%',
+                                        y: '50%',
+                                        content: `${data[0]}%`,
+                                        font: {
+                                            size: 32,
+                                            weight: 'bold',
+                                            family: 'Sarabun'
+                                        },
+                                        color: color
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    plugins: [{
+                        id: 'doughnutText',
+                        beforeDraw: (chart) => {
+                            const {
+                                ctx,
+                                width,
+                                height
+                            } = chart;
+                            const dataset = chart.data.datasets[0];
+                            const text = `${dataset.data[0]}%`;
+                            ctx.save();
+                            ctx.font = `bold 32px Sarabun`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillStyle = dataset.backgroundColor[0];
+                            ctx.fillText(text, width / 2, height / 2);
+                            ctx.restore();
+                        }
+                    }]
+                });
+            }
+
+            const ctxAccess = document.getElementById('ctxProblemAccess');
+            if (ctxAccess) {
+                createDonutChart(ctxAccess, 'เข้าถึงเพียง 20.39%', [20.39, 100 - 20.39], 'เข้าถึง', chartColors.red);
+            }
+
+            const ctxDeaths = document.getElementById('ctxProblemDeaths');
+            if (ctxDeaths) {
+                createDonutChart(ctxDeaths, 'เสียชีวิต > 73%', [73, 27], 'เสียชีวิตก่อนถึง', chartColors.red);
+            }
+
+            const ctxCoverage = document.getElementById('ctxProblemCoverage');
+            if (ctxCoverage) {
+                createDonutChart(ctxCoverage, 'ครอบคลุม 64.79%', [64.79, 100 - 64.79], 'ครอบคลุม', chartColors.midBlue);
+            }
+
+            function wrapLabel(str) {
+                if (str.length <= 16) return str;
+                const words = str.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > 16) {
+                        if(currentLine) lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine) lines.push(currentLine.trim());
+                return lines;
+            }
+
+            const ctxSla = document.getElementById('ctxSlaChart');
+            if (ctxSla) {
+                new Chart(ctxSla, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabel('รับรองวิทยุ (M05)'),
+                            wrapLabel('รับรองหน่วย (M02)'),
+                            wrapLabel('ผ่อนผันผู้ขับขี่ (M04)')
+                        ],
+                        datasets: [{
+                            label: 'ระยะเวลา (วัน)',
+                            data: [15, 60, 1095], 
+                            backgroundColor: [
+                                chartColors.lightBlue,
+                                chartColors.teal,
+                                chartColors.midBlue
+                            ],
+                            borderColor: [
+                                chartColors.lightBlue,
+                                chartColors.teal,
+                                chartColors.midBlue
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'logarithmic',
+                                title: {
+                                    display: true,
+                                    text: 'ระยะเวลา (วัน) - (แกน Log scale)',
+                                    font: { size: 14, weight: '600' },
+                                    color: chartColors.text
+                                }
+                            },
+                            y: {
+                                ticks: {
+                                    font: { size: 14, weight: '600' },
+                                    color: chartColors.text
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    ...mandatoryTooltipCallbacks,
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.x !== null) {
+                                            label += `${context.parsed.x} วัน`;
+                                        }
+                                        return label;
+                                    }
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'ระยะเวลาที่เกี่ยวข้องกับการรับรอง (SLA)',
+                                font: { size: 18, weight: 'bold' },
+                                color: chartColors.darkBlue,
+                                padding: { bottom: 20 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('header nav a');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('text-niems-light-blue', link.getAttribute('href') === `#${entry.target.id}`);
+                            link.classList.toggle('text-niems-mid-blue', link.getAttribute('href') !== `#${entry.target.id}`);
+                        });
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+<!-- NIEMS Infographic. No SVG or Mermaid JS used. All diagrams are HTML/CSS with Tailwind. -->
